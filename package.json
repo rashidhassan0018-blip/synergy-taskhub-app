@@ -1,0 +1,26 @@
+{
+  "name": "synergy-taskhub-app",
+  "version": "1.0.0",
+  "description": "Full Stack Cloud Task Management & Team Workspace Web Application by Mohd Rashid Ansari",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "full-stack",
+    "mern",
+    "nodejs",
+    "express",
+    "react",
+    "rest-api",
+    "kanban",
+    "task-manager"
+  ],
+  "author": "Mohd Rashid Ansari <rashidhassan0018@gmail.com>",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

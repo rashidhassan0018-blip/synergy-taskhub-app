@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synergy TaskHub | Full Stack Cloud Workspace</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top App Navigation -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="brand-badge">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-title">Synergy <strong>TaskHub</strong></span>
+      </div>
+      <div class="project-pill">
+        <span class="project-indicator"></span> Project: <strong>Alpha Launch v1.0</strong>
+      </div>
+    </div>
+
+    <div class="header-center">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search tasks, categories, assignees...">
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button class="btn-new-task" id="openModalBtn">
+        <span>+</span> New Task
+      </button>
+      <div class="user-profile-badge">
+        <div class="avatar-circle">RA</div>
+        <div class="user-meta">
+          <span class="user-name">Mohd Rashid Ansari</span>
+          <span class="user-role">Full Stack Lead</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <div class="workspace-layout">
+    
+    <!-- Top Metrics Row -->
+    <section class="metrics-row">
+      <div class="metric-card">
+        <span class="metric-label">Total Active Tasks</span>
+        <div class="metric-val-wrap">
+          <span class="metric-value" id="statTotal">5</span>
+          <span class="metric-badge">All Boards</span>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">In Development</span>
+        <div class="metric-val-wrap">
+          <span class="metric-value color-progress" id="statInProgress">1</span>
+          <span class="metric-badge">Active Sprints</span>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">Under Review</span>
+        <div class="metric-val-wrap">
+          <span class="metric-value color-review" id="statReview">1</span>
+          <span class="metric-badge">QA & Security</span>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">Sprint Progress</span>
+        <div class="metric-val-wrap">
+          <span class="metric-value color-done" id="statCompletion">20%</span>
+          <div class="progress-bar-mini">
+            <div class="progress-fill" id="progressFill" style="width: 20%;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <div class="filter-controls-row">
+      <div class="category-filters" id="categoryFilters">
+        <button class="filter-chip active" data-category="all">All Categories</button>
+        <button class="filter-chip" data-category="frontend">Frontend</button>
+        <button class="filter-chip" data-category="backend">Backend</button>
+        <button class="filter-chip" data-category="database">Database</button>
+        <button class="filter-chip" data-category="devops">DevOps</button>
+      </div>
+      <div class="api-status-badge">
+        <span class="status-pulse"></span> REST API: <strong>Connected</strong>
+      </div>
+    </div>
+
+    <!-- Kanban Board Grid -->
+    <main class="kanban-board">
+      
+      <!-- Column 1: To Do -->
+      <div class="kanban-column" data-status="todo">
+        <div class="column-header">
+          <div class="col-title-wrap">
+            <span class="col-dot todo-dot"></span>
+            <h3>To Do</h3>
+          </div>
+          <span class="col-count" id="countTodo">0</span>
+        </div>
+        <div class="cards-container" id="colTodo"></div>
+      </div>
+
+      <!-- Column 2: In Progress -->
+      <div class="kanban-column" data-status="in-progress">
+        <div class="column-header">
+          <div class="col-title-wrap">
+            <span class="col-dot progress-dot"></span>
+            <h3>In Progress</h3>
+          </div>
+          <span class="col-count" id="countInProgress">0</span>
+        </div>
+        <div class="cards-container" id="colInProgress"></div>
+      </div>
+
+      <!-- Column 3: In Review -->
+      <div class="kanban-column" data-status="review">
+        <div class="column-header">
+          <div class="col-title-wrap">
+            <span class="col-dot review-dot"></span>
+            <h3>In Review</h3>
+          </div>
+          <span class="col-count" id="countReview">0</span>
+        </div>
+        <div class="cards-container" id="colReview"></div>
+      </div>
+
+      <!-- Column 4: Done -->
+      <div class="kanban-column" data-status="done">
+        <div class="column-header">
+          <div class="col-title-wrap">
+            <span class="col-dot done-dot"></span>
+            <h3>Completed</h3>
+          </div>
+          <span class="col-count" id="countDone">0</span>
+        </div>
+        <div class="cards-container" id="colDone"></div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Create Task Modal -->
+  <div class="modal-overlay" id="taskModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Create New Task</h2>
+        <button class="btn-close" id="closeModalBtn">&times;</button>
+      </div>
+      <form id="createTaskForm">
+        <div class="form-group">
+          <label for="taskTitle">Task Title *</label>
+          <input type="text" id="taskTitle" required placeholder="e.g. Build GraphQL endpoint for User Profiles">
+        </div>
+        
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="taskCategory">Category</label>
+            <select id="taskCategory">
+              <option value="Frontend">Frontend</option>
+              <option value="Backend">Backend</option>
+              <option value="Database">Database</option>
+              <option value="DevOps">DevOps</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority">
+              <option value="high">High Priority</option>
+              <option value="medium" selected>Medium Priority</option>
+              <option value="low">Low Priority</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="taskStatus">Initial Status</label>
+            <select id="taskStatus">
+              <option value="todo" selected>To Do</option>
+              <option value="in-progress">In Progress</option>
+              <option value="review">In Review</option>
+              <option value="done">Completed</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="taskDueDate">Target Due Date</label>
+            <input type="date" id="taskDueDate">
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="btn-submit">Add to Board</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer Info -->
+  <footer class="app-footer">
+    <span>Crafted with Full Stack Node.js, Express & JavaScript by <strong>Mohd Rashid Ansari</strong></span>
+    <a href="https://github.com/rashidhassan0018-blip" target="_blank">github.com/rashidhassan0018-blip</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
